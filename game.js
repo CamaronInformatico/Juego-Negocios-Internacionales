@@ -179,8 +179,8 @@ function loadLevel(lvl) {
 
   const logPositions = [
     { x: 625, y: 158 },
-    { x: 280, y: 245 },
-    { x: 640, y: 360 }
+    { x: 300, y: 245 },
+    { x: 610, y: 390 }
   ];
   state.logs = [];
   for (let i = 0; i < data.logsRequired; i++) {
@@ -595,8 +595,10 @@ function update() {
 
   state.logs.forEach(log => {
     if (!log.collected) {
-      const dist = Math.hypot(state.player.x - log.x, state.player.y - log.y);
-      if (dist < 38) {
+      const playerCenterX = state.player.x + state.player.w / 2;
+      const playerCenterY = state.player.y + state.player.h / 2;
+      const dist = Math.hypot(playerCenterX - log.x, playerCenterY - log.y);
+      if (dist < 46) {
         log.collected = true;
         state.logsCollected++;
         playBeep(520, 0.09);
@@ -662,6 +664,7 @@ function handleAnswer(selectedIndex) {
   const statusTitle = document.getElementById("status-title");
   const statusMessage = document.getElementById("status-message");
   const statusBtn = document.getElementById("status-btn");
+  statusBtn.textContent = "CONTINUAR";
 
   if (selectedIndex === data.correctIndex) {
     playBeep(784, 0.12);
@@ -735,6 +738,7 @@ function triggerFiveBunniesBoatEnding() {
       btn.onclick = () => {
         statusModal.classList.add("hidden");
         btn.textContent = "CONTINUAR";
+        statusBox.classList.remove("success");
         state.coins = 25;
         loadLevel(1);
       };
@@ -745,6 +749,9 @@ function triggerFiveBunniesBoatEnding() {
 
 window.addEventListener("keydown", e => {
   state.keys[e.code] = true;
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyW", "KeyA", "KeyS", "KeyD"].includes(e.code)) {
+    e.preventDefault();
+  }
 });
 window.addEventListener("keyup", e => {
   state.keys[e.code] = false;
@@ -780,6 +787,13 @@ document.getElementById("btn-sound").onclick = function () {
 
 document.getElementById("btn-reset").onclick = () => {
   state.coins = 25;
+  state.quizOpen = false;
+  state.keys = {};
+  document.getElementById("quiz-modal").classList.add("hidden");
+  const statusModal = document.getElementById("status-modal");
+  statusModal.classList.add("hidden");
+  statusModal.querySelector(".status-box").classList.remove("success");
+  document.getElementById("status-btn").textContent = "CONTINUAR";
   loadLevel(1);
 };
 

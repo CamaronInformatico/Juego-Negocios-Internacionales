@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Bunny Trade Island - Comercio Internacional</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2252%22 font-size=%2252%22>🐰</text></svg>">
   <style>
     * {
       box-sizing: border-box;
@@ -478,6 +476,23 @@
       cursor: pointer;
     }
 
+    .developer-credit {
+      position: fixed;
+      right: 12px;
+      bottom: 8px;
+      z-index: 20;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(20, 45, 75, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: clamp(6px, 0.9vw, 8px);
+      line-height: 1.35;
+      text-align: right;
+      pointer-events: none;
+      text-shadow: 1px 1px 0 #142238;
+    }
+
     @media (max-width: 720px) {
       #quest-banner {
         top: 66px;
@@ -591,6 +606,8 @@
         <button id="status-btn" class="pixel-action-btn">CONTINUAR</button>
       </div>
     </div>
+
+    <div class="developer-credit">Creado por:<br>Ingeniero en Sistemas Informáticos Juarez Emir</div>
   </div>
 
   <script src="game.js"></script>
