@@ -576,8 +576,9 @@ function update() {
     nextX = Math.max(ISLAND.x + 12, Math.min(ISLAND.x + ISLAND.w - 38, nextX));
     nextY = Math.max(25, Math.min(ISLAND.h - 38, nextY));
 
+    const inChannelX = nextX + state.player.w > BRIDGE_ZONE.x - 18 && nextX < BRIDGE_ZONE.x + BRIDGE_ZONE.w + 18;
     const inChannelY = nextY + state.player.h > BRIDGE_ZONE.y + 12 && nextY < BRIDGE_ZONE.y + 44;
-    if (!state.bridgeBuilt && inChannelY) {
+    if (!state.bridgeBuilt && inChannelX && inChannelY) {
       if (state.player.y + state.player.h <= BRIDGE_ZONE.y + 12 && nextY + state.player.h > BRIDGE_ZONE.y + 12) {
         nextY = state.player.y;
       }
@@ -597,8 +598,10 @@ function update() {
     if (!log.collected) {
       const playerCenterX = state.player.x + state.player.w / 2;
       const playerCenterY = state.player.y + state.player.h / 2;
-      const dist = Math.hypot(playerCenterX - log.x, playerCenterY - log.y);
-      if (dist < 46) {
+      const logCenterX = log.x + 12;
+      const logCenterY = log.y + 8;
+      const dist = Math.hypot(playerCenterX - logCenterX, playerCenterY - logCenterY);
+      if (dist < 48) {
         log.collected = true;
         state.logsCollected++;
         playBeep(520, 0.09);
